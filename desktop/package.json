@@ -62,6 +62,7 @@
         }
       ],
       "icon": "build/icon.png",
+      "compression": "normal",
       "category": "Utility",
       "executableName": "assetto-to-gt4-converter",
       "artifactName": "Assetto-to-GT4-converter.${ext}"
