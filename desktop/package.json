@@ -5,9 +5,11 @@
   "author": "SlaYeR",
   "license": "MIT",
   "main": "main.js",
+  "desktopName": "assetto-to-gt4-converter.desktop",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win"
+    "build": "electron-builder --win",
+    "build:linux": "electron-builder --linux"
   },
   "devDependencies": {
     "electron": "45.8.2",
@@ -43,6 +45,26 @@
     },
     "portable": {
       "artifactName": "Assetto-to-GT4-converter.exe"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "executableName": "assetto-to-gt4-converter",
+      "artifactName": "Assetto-to-GT4-converter.${ext}"
     }
   }
 }

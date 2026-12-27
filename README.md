@@ -6,10 +6,12 @@ Turns Assetto Corsa tracks and cars into mods for **GT4 Revisited** and **GT4 Sp
 
 ## Use it
 
-1. From this project's **Releases**, get `Assetto-to-GT4-converter.exe` (Windows) or `Assetto-to-GT4-converter.html` (any computer, open it in Chrome or Edge).
+1. From this project's **Releases**, get `Assetto-to-GT4-converter.exe` (Windows), `Assetto-to-GT4-converter.AppImage` (Linux, 64-bit) or `Assetto-to-GT4-converter.html` (any computer, open it in Chrome or Edge).
 2. Choose a track folder (from Assetto Corsa's `content/tracks`) or a ZIP.
 3. Check it with **Map** and **Ride the lap**, then **Download GT4 track**.
 4. In the game: **Settings > Mods**, add the ZIP. The track is in **Quick race**.
+
+On Linux, make the AppImage runnable first, in its file properties or with `chmod +x Assetto-to-GT4-converter.AppImage`, then open it. If it does not start, use the `.tar.gz`: extract it and run `assetto-to-gt4-converter` inside. Steam keeps Assetto Corsa's tracks in `~/.local/share/Steam/steamapps/common/assettocorsa/content/tracks`.
 
 ## What it does
 
@@ -35,9 +37,9 @@ A converted track holds no data from a Gran Turismo disc. It is still the work o
 
 ## For developers
 
-Plain JavaScript, no packages to install. Open `src/index.html` in a browser to try a change. `python build.py` makes the single offline file in `dist`.
+Plain JavaScript, no packages to install. Open `src/index.html` in a browser to try a change. `python build.py` (`python3` on Linux) makes the single offline file in `dist`.
 
-The Windows app is that same file in an Electron window. With Node.js installed: `python build.py`, then in `desktop`: `npm install` and `npm run build`. The `.exe` comes out in `desktop/out`. It is not signed. GitHub also builds it by itself for every published release (`.github/workflows/windows-app.yml`). Linux and Mac versions are welcome.
+The Windows and Linux apps are that same file in an Electron window. With Node.js installed: `python build.py`, then in `desktop`: `npm install` and `npm run build` (Windows) or `npm run build:linux` (Linux). The `.exe`, or the `.AppImage` and `.tar.gz`, come out in `desktop/out`. They are not signed. GitHub also builds them by itself for every published release (`.github/workflows/windows-app.yml`). A Mac version is welcome.
 
 | File | What it does |
 |---|---|

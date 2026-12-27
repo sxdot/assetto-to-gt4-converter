@@ -1,4 +1,4 @@
-name: Build the Windows app
+name: Build the Windows and Linux apps
 
 on:
   release:
@@ -37,3 +37,31 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$TAG" desktop/out/Assetto-to-GT4-converter.exe dist/Assetto-to-GT4-converter.html --clobber --repo "$GITHUB_REPOSITORY"
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Make the offline page
+        run: python3 build.py
+      - name: Make the app
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run build:linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Assetto-to-GT4-converter-linux
+          path: |
+            desktop/out/Assetto-to-GT4-converter.AppImage
+            desktop/out/Assetto-to-GT4-converter.tar.gz
+          if-no-files-found: error
+      - name: Add the files to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" desktop/out/Assetto-to-GT4-converter.AppImage desktop/out/Assetto-to-GT4-converter.tar.gz --clobber --repo "$GITHUB_REPOSITORY"
